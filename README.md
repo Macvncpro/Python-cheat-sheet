@@ -28,7 +28,7 @@ Some mathematic operations that you can perform on numeric datatypes.
 | `%`      | Modulo                          | `9 % 2`     | `1`    |
 | `**`     | Exponentiation                  | `2 ** 3`    | `8`    |
 
-## Strings
+## Strings `"..."`
 Strings cannot be directly modified, so editing them usually involves creating a whole new string instead.
 
 ```python
@@ -88,7 +88,7 @@ nums.sort(reverse=True) # [99, 4, 3, 2, 1] (reverses nums)
 ```
 
 ## Tuples `()`
-Tuples is a data structure which is similar to lists. However, they are immutable and are enclosed with the curly parentheses (optional). They are best for fixed records (coordinates, RGB values), dict keys and returning multiple values.
+Tuples are a data structure which are similar to lists. However, they are immutable and are enclosed with the curly parentheses (optional). They are best for fixed records (coordinates, RGB values), dict keys and returning multiple values.
 
 ```python
 point = (10, 20)
@@ -110,7 +110,7 @@ d["banaani"] = "banana"
 d["apina"] = "chimp"          # overwrites existing key
 
 print("apina" in d)           # True (checks keys, not values)
-d[[1, 2]] = "bad"           # TypeError: unhashable type: 'list'
+d[[1, 2]] = "bad"             # TypeError: unhashable type: 'list'
 ```
 
 | Operation / Method       | Does                                |
@@ -144,4 +144,96 @@ for n in ["Steve", "Jean"]:
 
 # Steve           |           Steve
 # Jean            |            Jean
+```
+
+## Reading and Writing files
+
+### Reading files
+The `with open(...)` commands provides automatic opening and closing of the file, saving resources. Some examples showcased below:
+
+```python
+with open("example.txt") as file:
+    for i, line in enumerate(file):
+        clean = line.rstrip("\n") # strips newlines from  each line
+        print(f"Line {i}: {clean}")
+```
+
+```python
+text = "monkey,banana,harpsichord"
+words = text.split(",")          # ['monkey', 'banana', 'harpsichord']
+
+"  tryout  ".strip()             # 'tryout'
+"  teststring  ".lstrip()        # 'teststring  '
+"  teststring  ".rstrip()        # '  teststring'
+```
+
+### Writing files
+Specifying an additional argument for the `open(...)` function, helps inform the code whether to read, write or append text.
+
+| Mode           | Purpose                  | If file exists | If missing          |
+| -------------- | ------------------------ | -------------- | ------------------- |
+| `"r"`          | Read text                | Opens          | `FileNotFoundError` |
+| `"w"`          | Write text               | Replaces       | Creates             |
+| `"a"`          | Append text              | Appends        | Creates             |
+| `"r+"` / `"x"` | Read/write / create-only | Error on `"x"` | Error on `"r+"`     |
+
+```python
+with open("file.txt", "r") as f:
+    lines = [line.rstrip("\n") for line in f] # removes "\n" from from each line in file.txt
+
+with open("out.txt", "w") as f:
+    f.write("line 1\n") # writes each line and adds a new line after
+```
+
+## Error Handling
+Syntax errors stop the program execution before it even starts. There are ways to predict these errors and "handle" them accordingly. Some common exceptions are shown below:
+
+| Exception               | Typical trigger                                             |
+| ----------------------- | ----------------------------------------------------------- |
+| `ValueError`            | Right type, bad value (`int("abc")`, `float("1,23")`)       |
+| `TypeError`             | Wrong type for operation (`len(10)`)                        |
+| `IndexError`            | Out-of-range sequence index (`"abc"[5]`)                    |
+| `ZeroDivisionError`     | Dividing by `0` / empty list average                        |
+| `FileNotFoundError`     | Missing file path in `open()`                               |
+| `PermissionError`       | Lacking read/write permissions                              |
+
+```python
+while True:
+    try:
+        n = int(input("Number: "))
+        break
+    except ValueError:
+        print("Invalid integer")
+# Number: abc  -> Invalid integer
+# Number: 5    -> exits loop with n = 5
+
+# You can also raise exceptions manually
+if n < 0:
+    raise ValueError("n must be non-negative")
+```
+
+## Handy Python features
+Here are some compact syntax for conditionals, loops, empty blocks, and flexible function signatures.
+
+```python
+x, y = 4, 1 # multi-variable assignment
+
+# if-else one liners
+label = "even" if x % 2 == 0 else "odd"  # label equals "even" since x is even
+y = y + 1 if x % 2 == 0 else 0            # even -> y = 2
+
+# for else blocks
+for n in [3, 5, 2, 8]:
+    if n % 2 == 0:
+        print(f"found {n}")               # found 2
+        break
+else:
+    print("none found")                   # skipped on break
+
+# default parameter, type hinting and *args
+def greet(name: str = "Emily", *extra: int) -> None:
+    print(name, extra)
+
+greet()                                   # Emily () as name has placeholdertext
+greet("", 1, 2)                           # converts the extra parameters into a tuple (1, 2)
 ```
