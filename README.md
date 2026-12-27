@@ -146,7 +146,7 @@ for n in ["Steve", "Jean"]:
 # Jean            |            Jean
 ```
 
-## Reading and Writing files
+## Reading & Writing files
 
 ### Reading files
 The `with open(...)` commands provides automatic opening and closing of the file, saving resources. Some examples showcased below:
@@ -236,4 +236,82 @@ def greet(name: str = "Emily", *extra: int) -> None:
 
 greet()                                   # Emily () as name has placeholdertext
 greet("", 1, 2)                           # converts the extra parameters into a tuple (1, 2)
+```
+
+## Class
+Classes are usually PascalCase which means that all the words in the class name are written together, without spaces, and each word is capitalised (e.g `BankAccount`, `LibraryDatabase`).
+
+### `__str__` (String Representation)
+Dunder (double underscore) `str` returns the string representation of an object. The return type must be a str type or else it errors.
+
+```python
+class Rectangle:
+    def __init__(self, top_left: tuple[int, int], bottom_right: tuple[int, int]):
+        self.top_left = top_left
+        self.bottom_right = bottom_right
+
+    def __str__(self) -> str:
+        return f"rectangle {self.top_left} ... {self.bottom_right}"
+
+rect = Rectangle((1, 1), (4, 3))
+print(rect)        # rectangle (1, 1) ... (4, 3)
+```
+
+### Encapsulation (`__attr`)
+
+Prefixing class attributes with `__` triggers name mangling (`_ClassName__attr`), which prevents accidental name collisions (especially in subclasses via inheritance).
+
+```python
+class CreditCard:
+    def __init__(self, number: str, balance: float):
+        self.__number = number
+        self.__balance = balance
+
+    def balance(self) -> float:
+        return self.__balance
+```
+
+### Getters & Setters (`@property`)
+
+`@property` and `@attr.setter` lets callers read and write an object's data with normal attribute syntax (`obj.attr`) instead of relying on methods like `obj.get_age()`. These setters also help adding, tightening or change validaton rules for specific attributes. 
+
+```python
+class Wallet:
+    def __init__(self, money: float = 0.0):
+        self.__money = 0.0
+        self.money = money
+
+    @property
+    def money(self) -> float:
+        return self.__money
+
+    @money.setter
+    def money(self, value: float) -> None:
+        if value < 0:
+            raise ValueError("Amount must be non-negative")
+        self.__money = value
+```
+
+### Class variables & `@classmethod`
+
+Class attributes live in the class body and are shared across all objects of the class. `@classmethod` requires `cls` infront of it instead of `self` and can run without an instance of the object.
+
+```python
+class SavingsAccount:
+    general_rate = 0.03  # shared across all instances
+
+    def __init__(self, balance: float, rate: float):
+        self.balance = balance
+        self.rate = rate
+
+    @property
+    def total_interest(self) -> float:
+        return self.rate + type(self).general_rate
+
+    @classmethod
+    def from_percent(cls, balance: float, rate_pct: float):
+        return cls(balance, rate_pct / 100)
+
+acc = SavingsAccount.from_percent(1000, 5)
+SavingsAccount.general_rate = 0.10  # updates total_interest for all instances
 ```
