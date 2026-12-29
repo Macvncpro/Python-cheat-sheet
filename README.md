@@ -1,5 +1,34 @@
 # Python-cheat-sheet
-A personal documentation of all the useful python cheats I've encountered.
+A personal documentation of all the useful python cheats I've encountered. A lot of ideas have been borrowed from the University of Helsinki 2025 Python MOOC.
+
+## Contents
+
+- [Python Data Types](#python-data-types)
+- [Arithmetic Operations](#arithmetic-operations)
+- [Strings `"..."`](#strings-)
+- [String Slicing `[x:y:z]`](#string-slicing-xyz)
+- [Discovering methods with `dir(...)`](#discovering-methods-with-dir)
+- [Lists `[]`](#lists-)
+- [Tuples `()`](#tuples-)
+- [Dictionaries `{}`](#dictionaries-)
+- [F-strings `f""`](#f-strings-f)
+- [Reading & Writing files](#reading--writing-files)
+  - [Reading files](#reading-files)
+  - [Writing files](#writing-files)
+- [Error Handling](#error-handling)
+- [Handy Python features](#handy-python-features)
+- [Class](#class)
+  - [`__str__` (String Representation)](#__str__-string-representation)
+  - [Encapsulation (`__attr`)](#encapsulation-__attr)
+  - [Getters & Setters (`@property`)](#getters--setters-property)
+  - [Class variables & `@classmethod`](#class-variables--classmethod)
+  - [Inheritance](#inheritance)
+  - [Operator Overloading](#operator-overloading)
+  - [List Comprehension](#list-comprehension)
+  - [Functions as Arguments](#functions-as-arguments)
+  - [Lambda Expressions](#lambda-expressions)
+  - [Generators](#generators)
+  - [Functional Helpers](#functional-helpers)
 
 ## Python Data Types
 There's a total of 8 built-in python data types, the main ones are listed below:
@@ -44,7 +73,7 @@ print(s)                          # Java is fun
 ```
 
 ## String Slicing `[x:y:z]`
-You can slice strings by specifying the start index, end index and step value separated by a colon, to return a part of the string. The first character starts from 0 and is exlusive of the end index.
+You can slice strings by specifying the start index, end index and step value separated by a colon, to return a part of the string. The first character starts from 0 and is exclusive of the end index.
 
 ```python
 s = "abcdef"
@@ -88,7 +117,7 @@ nums.sort(reverse=True) # [99, 4, 3, 2, 1] (reverses nums)
 ```
 
 ## Tuples `()`
-Tuples are a data structure which are similar to lists. However, they are immutable and are enclosed with the curly parentheses (optional). They are best for fixed records (coordinates, RGB values), dict keys and returning multiple values.
+Tuples are a data structure which are similar to lists. However, they are immutable and are enclosed with the round parentheses (optional). They are best for fixed records (coordinates, RGB values), dict keys and returning multiple values.
 
 ```python
 point = (10, 20)
@@ -117,7 +146,7 @@ d[[1, 2]] = "bad"             # TypeError: unhashable type: 'list'
 | ------------------------ | ----------------------------------- |
 | `for k in d:`            | Loops over keys                     |
 | `for k, v in d.items():` | Loops over key-value pairs          |
-| `for k, v in d.keys():`  | Loops over keys                     |
+| `for k in d.keys():`     | Loops over keys                     |
 | `for v in d.values():`   | Loops over values                   |
 | `del d[k]`               | Deletes key `k` in place            |
 | `d.pop(k, default)`      | Deletes `k` and returns its value   |
@@ -179,7 +208,7 @@ Specifying an additional argument for the `open(...)` function, helps inform the
 
 ```python
 with open("file.txt", "r") as f:
-    lines = [line.rstrip("\n") for line in f] # removes "\n" from from each line in file.txt
+    lines = [line.rstrip("\n") for line in f] # removes "\n" from each line in file.txt
 
 with open("out.txt", "w") as f:
     f.write("line 1\n")                       # writes each line and adds a new line after
@@ -277,7 +306,7 @@ class CreditCard:
 | **Private**    | `self.__name` | Base state must stay isolated from subclasses | Name-mangled (`_Class__attr`) to prevent collisions, not true privacy |
 
 ### Getters & Setters (`@property`)
-`@property` and `@attr.setter` lets callers read and write an object's data with normal attribute syntax (`obj.attr`) instead of relying on methods like `obj.get_age()`. These setters also help adding, tightening or change validaton rules for specific attributes. 
+`@property` and `@attr.setter` lets callers read and write an object's data with normal attribute syntax (`obj.attr`) instead of relying on methods like `obj.get_age()`. These setters also help adding, tightening or change validation rules for specific attributes. 
 
 ```python
 class Wallet:
@@ -297,7 +326,7 @@ class Wallet:
 ```
 
 ### Class variables & `@classmethod`
-Class attributes live in the class body and are shared across all objects of the class. The `@classmethod` requires `cls` infront of it instead of `self` and can be run without an instance of the object.
+Class attributes live in the class body and are shared across all objects of the class. The `@classmethod` requires `cls` in front of it instead of `self` and can be run without an instance of the object.
 
 ```python
 class SavingsAccount:
@@ -336,7 +365,7 @@ class PlatinumCard(BonusCard):
         self.tier_note = tier_note              # PlatinumCard specific attributes
 
     def calculate_bonus(self) -> float:
-        return super().calculate_bonus() * 1.05 # overrides base clas calcluate_bonus and adds 5%
+        return super().calculate_bonus() * 1.05 # overrides base class calcluate_bonus and adds 5%
 ```
 
 ### Operator Overloading
@@ -369,12 +398,94 @@ numbers = [1, 2, 3, 6, 5, 4, 7]
 # Map
 strings = [str(n) for n in numbers]                           # ["1", "2", "3", "6", "5", "4", "7"]
 
-# Filter (at the end; shortens the list)
+# Filter (if statement)
 even_x10 = [n * 10 for n in numbers if n % 2 == 0]            # [20, 60, 40]
 
-# Conditional value (ternary before `for`; preserves length)
-abs_vals = [n if n >= 0 else -n for n in numbers]             # [1, 3, 45, 110, 2, 9, 11]
+# Conditional value (if-else statement)
+abs_vals = [n if n >= 0 else -n for n in numbers]             # [1, 2, 3, 6, 5, 4, 7]
 
-# Filter + map into tuples
+# Filter + map into tuples (if-and statement)
 pairs = [(n, fn(n)) for n in numbers if n > 0 and n % 2 == 0] # [(2, fn(2)), (4, fn(4)), (6, fn(6))]
+```
+
+### Functions as Arguments
+You can pass an optional second argument to sorting functions (no `()`) to customise sorting, selection, or callbacks by a specific value.
+
+```python
+products = [("banana", 5.95), ("apple", 3.95), ("orange", 4.50), ("watermelon", 4.95)]
+
+def order_by_price(item: tuple):
+    return item[1]
+
+products.sort(key=order_by_price, reverse=True)        # in-place
+print(products)
+# Result:
+# ('banana', 5.95)
+# ('watermelon', 4.95)
+# ('orange', 4.5)
+# ('apple', 3.95)
+
+def apply_op(a: int, b: int, op: callable) -> int:     # callable = function
+    return op(a, b)
+
+def my_sum(a: int, b: int):
+    return a + b
+
+def my_product(a: int, b: int):
+    return a * b
+
+print(apply_op(5, 10, my_sum))                         # 15
+print(apply_op(5, 10, my_product))                     # 50 
+```
+
+### Lambda Expressions
+Sometimes you may need one time functions which you will not reuse again. You can do this via the help of Lambda expressions, which are created and discarded as they are needed.
+
+```python
+
+products = [("banana", 5.95), ("apple", 3.95), ("orange", 4.50), ("watermelon", 4.95)]
+
+products.sort(key=lambda item: item[1], reverse=True)
+# Result is the same as the example above
+```
+
+
+### Generators
+Generators are a way of producing the next item in a series when it is needed. A generator function can contain the `yield` keyword, essentially it works similar to the return function but it doesn't close the function like return does. Instead the yield keyword keeps track of its state and the next time it is run, it will continue from that state. Note: python doesn't have tuple expressions, so `(...)` with a `for` clause creates a lazy generator object which can be converted to a list.
+
+```python
+def counter(max_value: int):
+    number = 0
+    while number <= max_value:
+        yield number          # pauses here; resumes on next()
+        number += 1
+
+gen = counter(2)
+next(gen)                     # -> 0
+list(gen)                     # -> [1, 2] (consumes the rest)
+
+squares = (x ** 2 for x in range(1, 64))  # generator expression (lazy)
+
+print(squares) # the printout of a generator object isn't too informative
+
+for i in range(5):
+    print(next(squares))
+
+# Result:
+# <generator object <genexpr> at 0x000002B4224EBFC0>
+# 1
+# 4
+# 9
+# 16
+# 25
+```
+
+### Functional Helpers
+There are some functional tools in python that avoid changes in program state as much as possible. Two notable functions are `filter()` and `map()`, both of these functions return one time use iterators which can only be traversed once.
+
+```python
+nums = [1, 2, 3, 4, 5]
+
+evens = list(filter(lambda n: n % 2 == 0, nums))   # [2, 4]
+doubled = list(map(lambda n: n * 2, evens))        # [4, 8]
 ```
