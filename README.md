@@ -182,7 +182,7 @@ with open("file.txt", "r") as f:
     lines = [line.rstrip("\n") for line in f] # removes "\n" from from each line in file.txt
 
 with open("out.txt", "w") as f:
-    f.write("line 1\n") # writes each line and adds a new line after
+    f.write("line 1\n")                       # writes each line and adds a new line after
 ```
 
 ## Error Handling
@@ -219,7 +219,7 @@ Here are some compact syntax for conditionals, loops, empty blocks, and flexible
 x, y = 4, 1 # multi-variable assignment
 
 # if-else one liners
-label = "even" if x % 2 == 0 else "odd"  # label equals "even" since x is even
+label = "even" if x % 2 == 0 else "odd"   # label equals "even" since x is even
 y = y + 1 if x % 2 == 0 else 0            # even -> y = 2
 
 # for else blocks
@@ -258,7 +258,6 @@ print(rect)        # rectangle (1, 1) ... (4, 3)
 ```
 
 ### Encapsulation (`__attr`)
-
 Prefixing class attributes with `__` triggers name mangling (`_ClassName__attr`), which prevents accidental name collisions (especially in subclasses via inheritance).
 
 ```python
@@ -271,8 +270,13 @@ class CreditCard:
         return self.__balance
 ```
 
-### Getters & Setters (`@property`)
+| Access Modifier| Example       | Use when                                      | Why                                                                  |
+| -------------- | ------------- | --------------------------------------------- | -------------------------------------------------------------------- |
+| **Public**     | `self.name`   | Callers should read or change it freely       | Zero boilerplate; clear API contract                                 |
+| **Protected**  | `self._name`  | Subclasses or internal helpers need it        | Signals "don't rely on this" without blocking subclasses             |
+| **Private**    | `self.__name` | Base state must stay isolated from subclasses | Name-mangled (`_Class__attr`) to prevent collisions, not true privacy |
 
+### Getters & Setters (`@property`)
 `@property` and `@attr.setter` lets callers read and write an object's data with normal attribute syntax (`obj.attr`) instead of relying on methods like `obj.get_age()`. These setters also help adding, tightening or change validaton rules for specific attributes. 
 
 ```python
@@ -293,12 +297,11 @@ class Wallet:
 ```
 
 ### Class variables & `@classmethod`
-
-Class attributes live in the class body and are shared across all objects of the class. `@classmethod` requires `cls` infront of it instead of `self` and can run without an instance of the object.
+Class attributes live in the class body and are shared across all objects of the class. The `@classmethod` requires `cls` infront of it instead of `self` and can be run without an instance of the object.
 
 ```python
 class SavingsAccount:
-    general_rate = 0.03  # shared across all instances
+    general_rate = 0.03                                      # shared across all instances
 
     def __init__(self, balance: float, rate: float):
         self.balance = balance
@@ -313,5 +316,65 @@ class SavingsAccount:
         return cls(balance, rate_pct / 100)
 
 acc = SavingsAccount.from_percent(1000, 5)
-SavingsAccount.general_rate = 0.10  # updates total_interest for all instances
+SavingsAccount.general_rate = 0.10                           # updates total_interest for all instances
+```
+
+### Inheritance
+Inheritance lets a child class reuse a parent class's attributes and methods so you don't duplicate logic. You can use `super()` to reuse the parent class methods instead of rewriting them.
+
+```python
+class BonusCard:
+    def __init__(self):
+        self.total = 0.0
+
+    def calculate_bonus(self) -> float:
+        return self.total * 0.05
+
+class PlatinumCard(BonusCard):
+    def __init__(self, tier_note: str = ""):
+        super().__init__()                      # runs BonusCard.__init__ so self.total exists
+        self.tier_note = tier_note              # PlatinumCard specific attributes
+
+    def calculate_bonus(self) -> float:
+        return super().calculate_bonus() * 1.05 # overrides base clas calcluate_bonus and adds 5%
+```
+
+### Operator Overloading
+Python contains built in methods for working with standard arithmetic and comparison operators. We can write special methods in classes to allow certain operators to work on self-defined class objects. It is not necessary to use all of these operators at once, however, for each specific use-case it may be beneficial. The table below has some examples:
+
+| Operator | Traditional meaning       | Name of method                |
+| -------- | ------------------------- | ----------------------------- |
+| `<`      | Less than                 | `__lt__(self, another)`       |
+| `>`      | Greater than              | `__gt__(self, another)`       |
+| `==`     | Equal to                  | `__eq__(self, another)`       |
+| `!=`     | Not equal to              | `__ne__(self, another)`       |
+| `<=`     | Less than or equal to     | `__le__(self, another)`       |
+| `>=`     | Greater than or equal to  | `__ge__(self, another)`       |
+| `+`      | Addition                  | `__add__(self, another)`      |
+| `-`      | Subtraction               | `__sub__(self, another)`      |
+| `*`      | Multiplication            | `__mul__(self, another)`      |
+| `/`      | Division (floating point) | `__truediv__(self, another)`  |
+| `//`     | Division (integer)        | `__floordiv__(self, another)` |
+| `str()`  | String representation     | `__str__(self)`               |
+| `repr()` | Debug representation      | `__repr__(self)`              |
+| `iter()` | Iterator initialization   | `__iter__(self)`              |
+| `next()` | Next item in iteration    | `__next__(self)`              |
+
+### List Comprehension
+List comprehension allows for concise single line list construction by combining mapping and filtering functions.
+
+```python
+numbers = [1, 2, 3, 6, 5, 4, 7]
+
+# Map
+strings = [str(n) for n in numbers]                           # ["1", "2", "3", "6", "5", "4", "7"]
+
+# Filter (at the end; shortens the list)
+even_x10 = [n * 10 for n in numbers if n % 2 == 0]            # [20, 60, 40]
+
+# Conditional value (ternary before `for`; preserves length)
+abs_vals = [n if n >= 0 else -n for n in numbers]             # [1, 3, 45, 110, 2, 9, 11]
+
+# Filter + map into tuples
+pairs = [(n, fn(n)) for n in numbers if n > 0 and n % 2 == 0] # [(2, fn(2)), (4, fn(4)), (6, fn(6))]
 ```
