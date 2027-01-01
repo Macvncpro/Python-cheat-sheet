@@ -72,6 +72,27 @@ print(s)                          # Java is fun
 # s[0] = "J"                      # TypeError: 'str' object does not support item assignment
 ```
 
+## String Translation `str.maketrans()` & `.translate()`
+`str.maketrans()` builds a translation table (a dictionary of Unicode code points) for fast character-by-character replacement or deletion. It is meant to be paired with `str.translate()`, which applies the table to a string in a single pass.
+
+| Form                    | Purpose                                             | Example                                    |
+| ----------------------- | --------------------------------------------------- | ------------------------------------------ |
+| `str.maketrans(dict)`   | Maps single chars to strings or `None` (delete)     | `str.maketrans({"ß": "ss", "!": None})`    |
+| `str.maketrans(x, y)`   | 1-to-1 character swaps (`x` and `y` equal length)   | `str.maketrans("aeiou", "12345")`          |
+| `str.maketrans(x, y, z)`| Swaps `x` -> `y` and deletes every character in `z` | `str.maketrans("abc", "123", "xyz")`       |
+
+```python
+# 1-to-1 swap + delete
+table = str.maketrans("abc", "123", "xyz")
+text = "axbycz! abc"
+
+print(text.translate(table))              # 123! 123 (returns a new string)
+
+# Caesar cipher (shift right by 2)
+shift_table = str.maketrans("abcdefghijklmnopqrstuvwxyz", "cdefghijklmnopqrstuvwxyzab")
+print("map".translate(shift_table))       # ocr
+```
+
 ## String Slicing `[x:y:z]`
 You can slice strings by specifying the start index, end index and step value separated by a colon, to return a part of the string. The first character starts from 0 and is exclusive of the end index.
 
