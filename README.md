@@ -72,8 +72,8 @@ print(s)                          # Java is fun
 # s[0] = "J"                      # TypeError: 'str' object does not support item assignment
 ```
 
-## String Translation `str.maketrans()` & `.translate()`
-`str.maketrans()` builds a translation table (a dictionary of Unicode code points) for fast character-by-character replacement or deletion. It is meant to be paired with `str.translate()`, which applies the table to a string in a single pass.
+## String Translation
+The `str.maketrans()` method builds a translation table (a dictionary of Unicode code points) for fast character-by-character replacement or deletion. It is meant to be paired with `str.translate()`, which applies the table to a string in a single pass.
 
 | Form                    | Purpose                                             | Example                                    |
 | ----------------------- | --------------------------------------------------- | ------------------------------------------ |
