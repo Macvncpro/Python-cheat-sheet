@@ -6,6 +6,7 @@ A personal documentation of all the useful python cheats I've encountered. A lot
 - [Python Data Types](#python-data-types)
 - [Arithmetic Operations](#arithmetic-operations)
 - [Strings `"..."`](#strings-)
+- [String Translation `str.maketrans(...)`](#string-translation)
 - [String Slicing `[x:y:z]`](#string-slicing-xyz)
 - [Discovering methods with `dir(...)`](#discovering-methods-with-dir)
 - [Lists `[]`](#lists-)
